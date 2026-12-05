@@ -1,0 +1,4 @@
+laravel-flash mirrors the API and the documented behavior of laracasts/flash by Jeffrey Way
+(https://github.com/laracasts/flash). No code was copied; the method names, the session key and the shape of the
+bundled markup follow the original. The original declares the MIT License in its composer.json. Its repository
+carries no separate license file, so no copyright line is reproduced here.

@@ -1,0 +1,34 @@
+[package]
+name = "laravel-flash"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Flash notifications for Laravel Rust, the port of laracasts/flash: success, error, warning and info messages, overlay modals and important alerts rendered as Bootstrap HTML"
+repository = "https://github.com/ozkanozcan/laravel-flash-rust"
+documentation = "https://docs.rs/laravel-flash"
+readme = "README.md"
+keywords = ["laravel", "flash", "notifications", "session", "ozsuite"]
+categories = ["web-programming", "template-engine"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel", "minijinja"]
+# The Laravel Rust integration: service provider, config section, session-backed store and the request helpers.
+laravel = ["dep:laravel-rust", "dep:tokio"]
+# Adds the `flash_message()` and `flash_messages()` functions to the framework's MiniJinja views (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", default-features = false, features = ["rt"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "plain"

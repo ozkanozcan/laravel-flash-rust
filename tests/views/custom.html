@@ -1,0 +1,1 @@
+{% for note in flash_messages() %}<p class="{{ note.level }}" data-important="{{ note.important }}">{{ note.message }}</p>{% endfor %}{% if not flash_messages() %}none{% endif %}
